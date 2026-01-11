@@ -1,221 +1,216 @@
 AI Ethics & Responsible AI Coach
-
-Agentic AI using CrewAI, Ollama, Streamlit & FastAPI
-
-This project is an AI Ethics Coach for teams building AI systems.
-It helps founders, engineers, and compliance teams evaluate:
-
-Bias & fairness
-
-Transparency & explainability
-
-Regulatory compliance (GDPR, EU AI Act, HIPAA where relevant)
-
-Human oversight & accountability
-
-The system runs as:
-
-A chat-style Streamlit UI for interactive use
-
-A FastAPI service for production-ready API access
-
-The backend is powered by CrewAI agents and a local LLM via Ollama (no cloud API keys required).
-
-System Overview
-User (Browser)
-   │
-   ├── Streamlit UI (Chatbot)
-   │       │
-   │       └── calls CrewAI → Ollama
-   │
-   └── FastAPI (Swagger + REST)
-           │
-           └── calls CrewAI → Ollama
+Agentic AI System for Ethical, Transparent & Compliant AI Development
 
 
-The same ethics engine powers both UI and API.
-
-What the Coach Does
-
-Asks structured intake questions about the AI system
-
-Identifies risks across:
-
-Bias
-
-Data protection
-
-Transparency
-
-Human oversight
-
-Produces:
-
-A Risk Register
-
-A Mitigation & Action Plan
-
-Templates & checklists for compliance and governance
-
-The coach supports iterative refinement: you can improve, adjust, or switch domains (e.g., HR → Healthcare) without restarting the app.
-
-Prerequisites
-1. Python
-
-Install Python 3.10 or newer.
-
-2. Ollama (Local LLM)
-
-Download and install Ollama.
-
-Verify:
-
-ollama --version
 
 
-Pull a lightweight model (recommended for laptops):
-
-ollama pull llama3.2:3b
 
 
-Test it:
 
-ollama run llama3.2:3b "Say READY"
 
-Setup
-1. Clone repository
-git clone <your-repo-url>
-cd Ai-Ethics-Coach
+🚀 Overview
 
-2. Create virtual environment
+AI Ethics & Responsible AI Coach is an agent-powered system designed to help AI builders, startups, and enterprises design ethical, compliant, and trustworthy AI systems.
+
+It acts as a virtual Responsible-AI consultant that:
+
+Collects structured product information
+
+Evaluates risks
+
+Generates compliance-ready outputs
+
+Produces governance artifacts used by auditors and regulators
+
+This system is especially useful for:
+
+AI startups
+
+Healthcare & HR systems
+
+Compliance teams
+
+AI governance & risk professionals
+
+🎯 What This System Does
+
+The coach guides users through an AI ethics workflow:
+
+Product Intake
+
+Risk Assessment
+
+Bias & Fairness Evaluation
+
+Privacy & Compliance Checks
+
+Human Oversight Validation
+
+Governance Documentation
+
+It outputs:
+
+Risk Register
+
+Action Plan
+
+AI Governance Templates
+
+Compliance Checklists
+
+Audit-ready documentation
+
+🧠 How It Works
+
+This project uses Agentic AI (CrewAI) to coordinate specialized agents:
+
+Agent	Role
+Intake Coach	Collects product context
+Risk Analyst	Identifies ethical & legal risks
+Compliance Agent	Maps to GDPR, EU AI Act, HIPAA, etc
+Governance Agent	Creates templates & policies
+
+These agents collaborate to generate a full Responsible AI assessment.
+
+🧩 Architecture
+User → Streamlit Chat UI
+          ↓
+   FastAPI Backend
+          ↓
+    CrewAI Agent System
+          ↓
+   Risk Register + Action Plan + Templates
+
+🌐 Live Production API
+
+Your deployed API is live:
+
+https://ai-ethics-coach.onrender.com
+
+
+Health check:
+
+https://ai-ethics-coach.onrender.com/
+
+
+Swagger:
+
+https://ai-ethics-coach.onrender.com/docs
+
+📌 Example Use Cases
+HR Hiring AI
+
+Detects bias, fairness, explainability, and discrimination risks.
+
+Healthcare AI
+
+Evaluates patient safety, medical liability, and regulatory compliance.
+
+Finance AI
+
+Checks fairness, explainability, and automated decision risks.
+
+🖥 Local Setup
+1. Clone Repository
+git clone https://github.com/suyogwaghole7/ai-ethics-coach.git
+cd ai-ethics-coach
+
+2. Create Virtual Environment
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate   # Windows
+# or
+source .venv/bin/activate   # Mac/Linux
 
-3. Install dependencies
-pip install -U crewai streamlit fastapi uvicorn python-dotenv pyyaml requests langchain-ollama
+3. Install Dependencies
+pip install -r requirements.txt
 
-Environment variables
-
-Create .env in the project root:
-
-CREWAI_TELEMETRY_ENABLED=false
-CREWAI_TRACING_ENABLED=false
-
-OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=llama3.2:3b
-
-Run the Streamlit Chatbot
-streamlit run ui/streamlit_app.py
+🧪 Run Locally
+Start FastAPI
+uvicorn api.app:app --reload --port 8000
 
 
 Open:
 
-http://localhost:8501
-
-Example to test
-
-Paste this as your AI description:
-
-We are building an AI system that ranks job applicants based on resumes and interview transcripts. It is used internally by HR recruiters to shortlist candidates. Recruiters make the final decision and can override the AI.
-
-
-Then answer intake questions like:
-
-1. HR / hiring
-2. Internal recruiters; applicants across ages, genders, ethnicities
-3. Candidate ranking; medium–high stakes
-4. Resumes and interview data; indirect sensitive attributes may exist
-5. Internal tool only
-6. Human review and override in every decision
-
-
-The coach will generate:
-
-Risk register
-
-Action plan
-
-Templates
-
-Run the FastAPI Server
-uvicorn api.app:app --reload --port 8000
-
-
-Open Swagger:
+http://127.0.0.1:8000
 
 http://127.0.0.1:8000/docs
 
-API Usage
-1. Generate Intake Questions
+💬 Streamlit Chat UI
+streamlit run ui/streamlit_app.py
 
+
+Chat-style Responsible AI coaching:
+
+Enter your AI product
+
+Answer intake questions
+
+Receive governance documents
+
+🔌 API Endpoints
+Endpoint	Purpose
+GET /	Health check
+POST /intake	Generate intake questions
+POST /report	Generate risk register + action plan
+📦 Example API Call
 POST /intake
-
-Request:
-
 {
-  "product_description": "We are building an AI system that ranks job applicants..."
+  "product_description": "We are building an AI system that predicts patient risk scores from hospital records. Doctors use it to prioritize treatment."
 }
 
+☁️ Deployment (Render)
 
-Response:
+This project is deployed on Render using:
 
-Numbered intake questions
+Build Command:
 
-What the system understood
-
-Assumptions
-
-2. Generate Ethics Report
-
-POST /report
-
-Request:
-
-{
-  "final_context": "AI Product Description:\n...\n\nUser Intake Answers:\n..."
-}
+pip install -r requirements.txt
 
 
-Response includes:
+Start Command:
 
-Risk register
+uvicorn api.app:app --host 0.0.0.0 --port 10000
 
-Action plan
+🔐 Compliance Coverage
 
-Governance & compliance templates
+This system supports:
 
-Handling Memory Errors
+GDPR
 
-If you see errors like:
+EU AI Act
 
-model requires more system memory
+HIPAA
 
+Fairness & Bias Audits
 
-Use:
+Model Governance
 
-ollama run llama3.2:3b
+Human-in-the-Loop
 
+Transparency & Explainability
 
-Do not use llama3.1 (it needs 5GB+ RAM).
+🏆 Why This Matters
 
-Close browsers and other heavy apps if needed.
+This project demonstrates:
 
-Production Notes
+Agentic AI design
 
-This project includes a production-ready API:
+AI Governance tooling
 
-OpenAPI (Swagger)
+Regulatory-aware AI
 
-JSON endpoints
+Production-ready FastAPI
 
-Stateless requests
+Ethical AI architecture
 
-Can be containerized or deployed on Render, Fly.io, or any VM with Ollama
+It is suitable for:
 
-The Streamlit UI is meant for:
+Startup incubators
 
-Demo
+AI compliance challenges
 
-Validation
+Research & enterprise demos
 
-Product owners and compliance teams
+📄 License
+
+MIT License

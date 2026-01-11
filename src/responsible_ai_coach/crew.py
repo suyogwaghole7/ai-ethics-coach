@@ -18,9 +18,7 @@ os.environ.setdefault("CREWAI_TELEMETRY_ENABLED", "false")
 os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
 
 # IMPORTANT:
-# Some CrewAI providers look at OPENAI_API_KEY when auto-detecting.
-# We are NOT using OpenAI here, but to prevent "native provider OpenAI" fallback,
-# we force provider=ollama via a model string.
+
 os.environ.setdefault("OPENAI_API_KEY", "")  # prevents "missing" errors in some setups
 
 # -----------------------------
